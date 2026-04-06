@@ -1,0 +1,27 @@
+schema_version: 1
+name: URLFetcher
+description: Swift macOS library that downloads a URL and returns the response body as a String.
+type: library
+stack:
+  languages:
+  - swift
+  frameworks: []
+  package_manager: spm
+  build_system: spm
+environment:
+  os:
+  - darwin
+  runtime: swift
+  tools:
+  - git
+  - gh
+  - swift
+artifacts:
+- type: library
+  output: URLFetcher
+deploy:
+  target: none
+entry_points:
+  build: swift build
+  test: swift test
+  lint: swiftlint --strict || true

@@ -1,0 +1,93 @@
+schema_version: 1
+circuit_breakers:
+  max_patch_attempts: 3
+  max_review_rounds: 2
+  max_counterexamples: 3
+  max_cost_per_repair_usd: 5.0
+  max_concurrent_repairs: 3
+  cooldown_after_failure_min: 30
+  max_incidents_per_module_per_day: 5
+timeouts:
+  per_step_minutes: 15
+  per_incident_minutes: 60
+  heartbeat_interval_sec: 30
+model_routing:
+  diagnosis:
+    provider: anthropic
+    model: claude-opus-4-6
+  implementation:
+    provider: anthropic
+    model: claude-sonnet-4-6
+  patch:
+    provider: anthropic
+    model: claude-sonnet-4-6
+  review:
+    provider: anthropic
+    model: claude-sonnet-4-6
+evaluation:
+  mode: single
+  n: 3
+  rubric:
+    gates:
+    - tests_pass
+    - smoke_pass
+    - forbidden_deps_clean
+    - contract_compliant
+    scores:
+      diff_minimality: 0.4
+      test_coverage_delta: 0.35
+      reasoning_quality: 0.25
+sentinel:
+  enabled: true
+  schedule: 0 3 * * *
+  scope: all
+  thresholds:
+    module_max_loc: 3000
+    module_max_complexity: 50
+    max_dependency_age_days: 180
+    min_test_coverage_pct: 70
+    max_flake_rate_pct: 2
+retention:
+  changes:
+    max_age_days: 365
+    max_count: 500
+  incidents:
+    max_age_days: 90
+    max_count: 200
+  runs:
+    max_age_days: 30
+    max_count: 100
+  evaluations:
+    max_age_days: 180
+    max_count: 100
+  concerns:
+    max_age_days: 180
+    status_filter:
+    - resolved
+    - dismissed
+diagnosis:
+  adapters: {}
+  token_budgets:
+    failing_tests: 2000
+    recent_diffs: 1500
+    dependency_graph: 500
+    module_invariants: 500
+    open_concerns: 500
+    reproduction: 500
+    logs: 1000
+  context_window_size: 100000
+  module_size_gate_fraction: 0.6
+controls:
+  paused: false
+  auto_merge_disabled: false
+  paused_modules: []
+  auto_merge_confidence_threshold: 0.6
+  quarantined_modules: []
+  killed_runs: []
+  quarantine_cooldown_hours: 24
+deploy:
+  canary_percentage: 10
+  health_check_interval_sec: 30
+  health_check_timeout_sec: 300
+  staging_smoke_timeout_sec: 120
+  rollback_on_regression: true
