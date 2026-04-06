@@ -1,0 +1,9 @@
+{"timestamp":"2026-04-06T15:19:02.952435Z","step":"context","message":"Starting: context","entry_type":"step_start"}
+{"timestamp":"2026-04-06T15:19:02.953130Z","step":"context","message":"Completed: context — loaded 1 file(s)","entry_type":"step_end"}
+{"timestamp":"2026-04-06T15:19:02.956099Z","step":"generate/attempt-1","message":"Starting: generate/attempt-1","entry_type":"step_start"}
+{"timestamp":"2026-04-06T15:19:30.822042Z","step":"generate/attempt-1","message":"Completed: generate/attempt-1 — generated","entry_type":"step_end"}
+{"timestamp":"2026-04-06T15:19:30.841171Z","step":"verify/attempt-1","message":"Starting: verify/attempt-1","entry_type":"step_start"}
+{"timestamp":"2026-04-06T15:19:30.853178Z","step":"verify/attempt-1","message":"Completed: verify/attempt-1 — passed","entry_type":"step_end"}
+{"timestamp":"2026-04-06T15:19:30.853301Z","step":"breaker/round-1","message":"Starting: breaker/round-1","entry_type":"step_start"}
+{"timestamp":"2026-04-06T15:19:30.854010Z","step":"breaker/round-1","message":"Completed: breaker/round-1 — verdict=pass","entry_type":"step_end"}
+{"timestamp":"2026-04-06T15:19:30.854043Z","step":"pr","message":"Starting: pr","entry_type":"step_start"}
